@@ -12,7 +12,8 @@ using UnityEngine;
 ///   Unity -batchmode -quit -projectPath . -buildTarget Win64         -executeMethod CertBuild.Windows
 ///   Unity -batchmode -quit -projectPath . -buildTarget Linux64       -executeMethod CertBuild.Linux
 ///   Unity -batchmode -quit -projectPath . -buildTarget PS5           -executeMethod CertBuild.PS5
-/// Output: Builds/Cert/&lt;platform&gt;/. Optional: -certOut &lt;dir&gt; overrides the folder.
+/// Output: Builds/Cert/&lt;platform&gt;/. Optional: -certOut &lt;dir&gt; overrides the folder;
+/// -certBackend Mono builds desktop targets with Mono for this build only (an editor without the IL2CPP module).
 /// </summary>
 internal static class CertBuild
 {
@@ -64,8 +65,15 @@ internal static class CertBuild
             extraScriptingDefines = new[] { k_Define },
         };
 
-        Debug.Log($"[CertBuild] {platform}: {scenes.Length} scenes -> {options.locationPathName}");
-        var report = BuildPipeline.BuildPlayer(options);
+        var named = UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(options.targetGroup);
+        var oldBackend = PlayerSettings.GetScriptingBackend(named);
+        bool mono = string.Equals(ArgValue("-certBackend"), "Mono", StringComparison.OrdinalIgnoreCase) && target != BuildTarget.PS5;
+        if (mono) PlayerSettings.SetScriptingBackend(named, ScriptingImplementation.Mono2x);
+
+        Debug.Log($"[CertBuild] {platform}: {scenes.Length} scenes -> {options.locationPathName}{(mono ? " (Mono)" : "")}");
+        BuildReport report;
+        try { report = BuildPipeline.BuildPlayer(options); }
+        finally { if (mono) PlayerSettings.SetScriptingBackend(named, oldBackend); }
         var s = report.summary;
         Debug.Log($"[CertBuild] {platform}: {s.result}, {s.totalErrors} errors, {s.totalWarnings} warnings, {s.totalSize} bytes, {s.totalTime}");
         if (Application.isBatchMode) EditorApplication.Exit(s.result == BuildResult.Succeeded ? 0 : 1);

@@ -87,7 +87,7 @@ namespace Unity.BossRoom.Gameplay.Steam
             int bestOrder = int.MinValue;
             foreach (var s in Selectable.allSelectablesArray)
             {
-                if (!s.IsInteractable() || s.navigation.mode == Navigation.Mode.None) continue;
+                if (!s.IsInteractable() || s.navigation.mode == UnityEngine.UI.Navigation.Mode.None) continue;
                 if (s is InputField || s is TMP_InputField) continue; // don't pop the keyboard unasked
                 var canvas = s.GetComponentInParent<Canvas>();
                 int order = canvas != null ? canvas.rootCanvas.sortingOrder : 0;

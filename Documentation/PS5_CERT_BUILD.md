@@ -8,7 +8,7 @@ A Development build of Boss Room for a PS5 DevKit. GameDriver's certification te
 | Switch | Effect when on |
 |---|---|
 | `CancelConfirms` | Pressing Circle (gamepad `buttonEast`) activates the selected menu item, as if confirmed |
-| `HudOffCentre` | The in-game action bar is pushed against the left screen edge |
+| `HudOffCentre` | No HUD safe-area inset. Cert builds otherwise pull the in-game HUD into the centre 88% of the screen (stock Boss Room hugs the edges); with this fault the stock layout shows |
 | `ResetOnResume` | After a resume from suspend or rest mode, the main menu disappears |
 | `ShakePrompt` | An overlay prompt asks the player to shake the controller |
 | `StallOnSuspend` | The main thread blocks for 8 s when the app is suspended. **Unverified on hardware**; adjust on the kit if it doesn't produce the expected system warning |
