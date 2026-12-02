@@ -99,6 +99,10 @@ namespace Unity.BossRoom.CertHarness
             // Automation drives input while the window may not be focused (lab runs, desktop rehearsal); the Input
             // System default disables devices on focus loss, which silently drops every injected press.
             if (!Application.isEditor) InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            // Expected negative checks (a wait that must expire) are logged as errors by the agent; the on-screen
+            // Development Console would cover the game and the evidence screenshots. Errors still reach the player log.
+            Debug.developerConsoleEnabled = false;
+            Debug.developerConsoleVisible = false;
             Debug.Log("[CertHarness] ready; faults: " + string.Join(",", Faults));
         }
 
