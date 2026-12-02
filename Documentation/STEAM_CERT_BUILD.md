@@ -16,7 +16,7 @@ A Development desktop build of Boss Room with Steamworks, used by GameDriver's S
 
     | Moment | Steam call (app 480 names) |
     |---|---|
-    | First enemy killed this session | achievement `ACH_HEAVY_FIRE` |
+    | First enemy killed this session | achievement `NEW_ACHIEVEMENT_0_4` (Spacewar's fifth slot; `ACH_HEAVY_FIRE` is not in its live schema) |
     | Boss defeated | achievement `ACH_TRAVEL_FAR_ACCUM` |
     | Game won | achievement `ACH_WIN_ONE_GAME` |
     | Game over (won or lost) | stats `NumGames` and `NumWins`/`NumLosses`, `StoreStats`, leaderboard `Feet Traveled` (enemies killed), cloud save |

@@ -13,7 +13,8 @@ namespace Unity.BossRoom.Gameplay.Steam
     public static class SteamGameEvents
     {
         /// <summary>Achievement API names, by game moment.</summary>
-        public const string AchFirstEnemyKill = "ACH_HEAVY_FIRE";
+        // Spacewar (480) has no ACH_HEAVY_FIRE any more; its fifth slot is NEW_ACHIEVEMENT_0_4 (checked live 2026-12-02).
+        public const string AchFirstEnemyKill = "NEW_ACHIEVEMENT_0_4";
         public const string AchBossDefeated = "ACH_TRAVEL_FAR_ACCUM";
         public const string AchGameWon = "ACH_WIN_ONE_GAME";
         public static readonly string[] Achievements = { AchFirstEnemyKill, AchBossDefeated, AchGameWon };
