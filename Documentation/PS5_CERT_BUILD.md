@@ -13,6 +13,8 @@ A Development build of Boss Room for a PS5 DevKit. GameDriver's certification te
 | `ShakePrompt` | An overlay prompt asks the player to shake the controller |
 | `StallOnSuspend` | The main thread blocks for 8 s when the app is suspended. **Unverified on hardware**; adjust on the kit if it doesn't produce the expected system warning |
 
+The harness also carries Steam switches and a `SteamCertProbe` component; they are described in `STEAM_CERT_BUILD.md`. On PS5 the Steam code compiles to no-ops (Steamworks.NET is desktop-only), so those switches have no effect there.
+
 Methods: `Enable(name)`, `Disable(name)`, `ResetAll()`, `Active()`, `StartOfflineHost()`, `Select(objectName)` (gives UI focus for gamepad tests). All arguments and return values are strings.
 
 `StartOfflineHost()` hosts over direct IP (127.0.0.1:9998) with no Unity Gaming Services sign-in, so a kit run doesn't depend on cloud services being reachable from the lab network.

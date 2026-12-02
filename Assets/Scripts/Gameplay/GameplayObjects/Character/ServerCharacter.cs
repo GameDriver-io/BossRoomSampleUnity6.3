@@ -281,6 +281,11 @@ namespace Unity.BossRoom.Gameplay.GameplayObjects.Character
                 m_ServerActionPlayer.ClearActions(true);
                 m_Movement.CancelMove();
             }
+
+            if (IsNpc && lifeState == LifeState.Dead && prevLifeState != LifeState.Dead)
+            {
+                Unity.BossRoom.Gameplay.Steam.SteamGameEvents.EnemyKilled(CharacterClass.CharacterType == CharacterTypeEnum.ImpBoss);
+            }
         }
 
         IEnumerator KilledDestroyProcess()

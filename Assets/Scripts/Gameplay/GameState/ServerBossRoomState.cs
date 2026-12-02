@@ -271,6 +271,7 @@ namespace Unity.BossRoom.Gameplay.GameState
         IEnumerator CoroGameOver(float wait, bool gameWon)
         {
             m_PersistentGameState.SetWinState(gameWon ? WinState.Win : WinState.Loss);
+            Unity.BossRoom.Gameplay.Steam.SteamGameEvents.GameEnded(gameWon);
 
             // wait 5 seconds for game animations to finish
             yield return new WaitForSeconds(wait);

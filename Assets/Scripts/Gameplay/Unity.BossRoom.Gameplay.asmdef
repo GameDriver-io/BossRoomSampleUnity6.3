@@ -21,7 +21,8 @@
         "Unity.BossRoom.CameraUtils",
         "Unity.Multiplayer.Tools.NetworkSimulator.Runtime",
         "Unity.Services.Multiplayer",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "com.rlabrecque.steamworks.net"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -30,6 +31,12 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.rlabrecque.steamworks.net",
+            "expression": "",
+            "define": "STEAMWORKS_NET"
+        }
+    ],
     "noEngineReferences": false
 }
