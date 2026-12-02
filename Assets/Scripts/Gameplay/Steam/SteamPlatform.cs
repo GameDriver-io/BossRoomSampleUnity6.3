@@ -115,6 +115,14 @@ namespace Unity.BossRoom.Gameplay.Steam
         {
 #if BR_STEAM
             if (IsRunning) SteamAPI.RunCallbacks();
+            // Action set handles read 0 until Steam Input has run a frame after Init: retry the pending set.
+            if (s_SteamInputUp && s_PendingActionSet != null)
+            {
+                SteamInput.RunFrame();
+                var pending = s_PendingActionSet;
+                s_PendingActionSet = null;
+                ActivateActionSet(pending);
+            }
 #endif
         }
 
@@ -268,6 +276,8 @@ namespace Unity.BossRoom.Gameplay.Steam
         // ---- Steam Input ----
 
         static bool s_SteamInputUp;
+        static string s_PendingActionSet;
+        static int s_ActionSetRetries;
         public const string MenuActionSet = "menu_controls"; // Spacewar (app 480) action set names
         public const string GameActionSet = "ship_controls";
 
@@ -295,6 +305,11 @@ namespace Unity.BossRoom.Gameplay.Steam
             {
                 SteamInput.ActivateActionSet(new InputHandle_t(Constants.STEAM_INPUT_HANDLE_ALL_CONTROLLERS), handle);
                 ok = true;
+            }
+            else if (s_ActionSetRetries++ < 120)
+            {
+                s_PendingActionSet = actionSet; // not ready yet: RunCallbacks retries next frame
+                return;
             }
 #endif
             SteamCallRecorder.Record("action-set", actionSet, ok);

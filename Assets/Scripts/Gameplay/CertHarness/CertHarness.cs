@@ -146,6 +146,35 @@ namespace Unity.BossRoom.CertHarness
             return "starting";
         }
 
+        /// <summary>
+        /// Returns the game to the main menu with no popup open, from any screen. Test setup between fixtures
+        /// (one game process serves a whole run), not a fault. From a game: shuts the session down, which loads
+        /// the main menu; call again once it's there to clear popups. Returns "main menu" when done.
+        /// </summary>
+        public string ReturnToMainMenu()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (scene != "MainMenu")
+            {
+                var cm = FindFirstObjectByType<ConnectionManager>();
+                if (cm == null) return "no ConnectionManager";
+                cm.RequestShutdown();
+                return "leaving " + scene;
+            }
+            foreach (var m in FindObjectsByType<Unity.BossRoom.Gameplay.UI.SessionUIMediator>(FindObjectsSortMode.None)) m.Hide();
+            foreach (var m in FindObjectsByType<Unity.BossRoom.Gameplay.UI.IPUIMediator>(FindObjectsSortMode.None)) m.Hide();
+            foreach (var m in FindObjectsByType<Unity.BossRoom.Gameplay.UI.UIProfileSelector>(FindObjectsSortMode.None)) m.Hide();
+            foreach (var m in FindObjectsByType<Unity.BossRoom.Gameplay.UI.PopupPanel>(FindObjectsSortMode.None))
+                if (m.gameObject.activeInHierarchy) m.Hide();
+            foreach (var c in FindObjectsByType<Unity.BossRoom.Gameplay.UI.UISettingsCanvas>(FindObjectsSortMode.None))
+                c.SendMessage("DisablePanels", SendMessageOptions.DontRequireReceiver);
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            return "main menu";
+        }
+
+        /// <summary>Faults switched on from the command line (-certFault / CERT_FAULT) at boot, comma separated.</summary>
+        public string LaunchFaults() => string.Join(",", CertFaultPoint.LaunchFaults());
+
         /// <summary>Gives UI focus to the named object, so a gamepad confirm/cancel acts on it. Test setup, not a fault.</summary>
         public string Select(string objectName)
         {

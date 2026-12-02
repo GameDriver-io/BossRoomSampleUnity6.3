@@ -74,11 +74,11 @@ A Development desktop build of Boss Room with Steamworks, used by GameDriver's S
 
 ## Build steps (Unity 6000.3.11f1)
 1. Check out `feat/ps5-cert-harness`. Unity resolves Steamworks.NET from GitHub on first open.
-2. **Player Settings → Standalone → Scripting Define Symbols:** add `CERT_HARNESS`.
-3. **Build Settings:**
-   - Target: **Linux** (native, for Steam Deck) and/or **Windows 64-bit** (Proton on Deck; Windows desktop).
-   - **Development Build: on.**
-   - Scenes: the same list as the standalone build.
+2. Build with **Boss Room → Cert Builds → Linux / Windows / macOS**, or in batch mode, e.g.
+   `Unity -batchmode -quit -projectPath . -buildTarget Linux64 -executeMethod CertBuild.Linux -logFile -`
+   (`CertBuild.Windows` with `-buildTarget Win64`). Development build, `CERT_HARNESS` added for that build only, output in `Builds/Cert/<platform>/`.
+   - Targets: **Linux** (native, for Steam Deck) and/or **Windows 64-bit** (Proton on Deck; Windows desktop).
+   - By hand instead: add `CERT_HARNESS` to Player Settings → Standalone → Scripting Define Symbols and turn Development Build on.
 4. **GameDriver agent:** `Assets/GDIO` is already in the project. Make sure the agent is enabled for Development builds and listens on **19734**. Linux players need the agent's Linux native support. **Check this on the first build.**
 5. Build. Confirm `steam_appid.txt` (480) sits next to the executable. Record the SHA-256 of the archive.
 

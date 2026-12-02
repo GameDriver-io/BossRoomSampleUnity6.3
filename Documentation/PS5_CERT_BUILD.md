@@ -15,18 +15,17 @@ A Development build of Boss Room for a PS5 DevKit. GameDriver's certification te
 
 The harness also carries Steam switches and a `SteamCertProbe` component; they are described in `STEAM_CERT_BUILD.md`. On PS5 the Steam code compiles to no-ops (Steamworks.NET is desktop-only), so those switches have no effect there.
 
-Methods: `Enable(name)`, `Disable(name)`, `ResetAll()`, `Active()`, `StartOfflineHost()`, `Select(objectName)` (gives UI focus for gamepad tests). All arguments and return values are strings.
+Methods: `Enable(name)`, `Disable(name)`, `ResetAll()`, `Active()`, `StartOfflineHost()`, `Select(objectName)` (gives UI focus for gamepad tests), `ReturnToMainMenu()` (leaves a game or closes popups; call until it returns `main menu`, since one game process serves a whole test run) and `LaunchFaults()` (switches turned on at boot with `-certFault`). All arguments and return values are strings. `Enable` returns the active list, or `unknown fault: …`; the test fixtures check it.
 
 `StartOfflineHost()` hosts over direct IP (127.0.0.1:9998) with no Unity Gaming Services sign-in, so a kit run doesn't depend on cloud services being reachable from the lab network.
 
 ## Build steps (Unity 6000.3.11f1, Windows, PS5 module installed)
 1. Check out `feat/ps5-cert-harness`.
-2. **Player Settings → PS5 → Scripting Define Symbols:** add `CERT_HARNESS`.
-3. **Build Settings:**
-   - Platform: PS5.
-   - **Development Build: on**.
-   - Script Debugging: off.
-   - Scenes: the same list as the standalone build.
+2. Build with **Boss Room → Cert Builds → PS5**, or in batch mode:
+   `Unity -batchmode -quit -projectPath . -buildTarget PS5 -executeMethod CertBuild.PS5 -logFile -`
+   (`Assets/Scripts/Editor/CertBuild.cs`). It makes a Development build with `CERT_HARNESS` added for that build only, from the enabled scenes in Build Settings, into `Builds/Cert/PS5/`. Nothing in ProjectSettings changes.
+   - By hand instead: add `CERT_HARNESS` to Player Settings → PS5 → Scripting Define Symbols, Development Build on, Script Debugging off.
+   - The same menu has macOS, Windows and Linux entries: a desktop cert build runs the kit-free cases first (a rehearsal before kit time).
 4. **GameDriver agent:**
    - The project carries the GameDriver Unity agent under `Assets/GDIO`, but it has **no PS5 native plugin**. Add the GameDriver PS5 agent plugin from the GameDriver licensing portal's PlayStation download category before building.
    - The agent listens on port **19734**. Make sure the agent is enabled for Development builds.

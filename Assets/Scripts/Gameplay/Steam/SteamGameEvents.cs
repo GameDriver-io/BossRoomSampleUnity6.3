@@ -51,6 +51,7 @@ namespace Unity.BossRoom.Gameplay.Steam
             SteamPlatform.UploadLeaderboardScore(Leaderboard, s_KillsThisGame);
             SteamCloudProfile.RecordGame(won, s_KillsThisGame);
             s_KillsThisGame = 0;
+            s_FirstKillDone = false; // per game, so a second game in the same process still unlocks it
         }
     }
 
